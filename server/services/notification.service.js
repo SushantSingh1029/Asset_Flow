@@ -1,5 +1,6 @@
 const BaseService = require('../core/BaseService');
 const Notification = require('../models/Notification');
+const socketService = require('../core/socket/SocketService');
 
 class NotificationService extends BaseService {
   constructor() {
@@ -8,7 +9,12 @@ class NotificationService extends BaseService {
 
   async send(user, title, message, type) {
     try {
-      await Notification.create({ user, title, message, type });
+      const notification = await Notification.create({ user, title, message, type });
+      
+      // Broadcast via socket for real-time toaster
+      socketService.emitToUser(user, 'NEW_NOTIFICATION', notification);
+      
+      return notification;
     } catch (error) {
       console.error('Failed to create notification:', error);
     }
