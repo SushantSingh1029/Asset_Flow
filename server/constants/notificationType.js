@@ -1,0 +1,6 @@
+module.exports = {
+  ALERT: 'ALERT',
+  INFO: 'INFO',
+  ACTION_REQUIRED: 'ACTION_REQUIRED',
+  SUCCESS: 'SUCCESS'
+};
