@@ -16,8 +16,26 @@ import Forbidden from './pages/Forbidden';
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
 import Users from './pages/admin/Users';
-import Departments from './pages/admin/Departments';
-import Categories from './pages/admin/Categories';
+import Departments from './pages/admin/master-data/Departments';
+import Categories from './pages/admin/master-data/Categories';
+
+import Resources from './pages/admin/bookings/Resources';
+import BookingCalendar from './pages/admin/bookings/BookingCalendar';
+import Bookings from './pages/admin/bookings/Bookings';
+
+import ExecutiveDashboard from './pages/admin/dashboard/ExecutiveDashboard';
+import AnalyticsPage from './pages/admin/dashboard/AnalyticsPage';
+
+import MaintenanceDashboard from './pages/admin/maintenance/MaintenanceDashboard';
+import MaintenanceRequests from './pages/admin/maintenance/MaintenanceRequests';
+import KanbanBoard from './pages/admin/maintenance/KanbanBoard';
+import Technicians from './pages/admin/maintenance/Technicians';
+
+import AuditDashboard from './pages/admin/audit/AuditDashboard';
+import AuditCampaigns from './pages/admin/audit/AuditCampaigns';
+import AuditVerification from './pages/admin/audit/AuditVerification';
+
+// Client layouts/components Profile from './pages/admin/Profile';
 import Profile from './pages/admin/Profile';
 import Settings from './pages/admin/Settings';
 
@@ -45,9 +63,27 @@ function App() {
             
             {/* Admin Routes */}
             <Route path="/admin" element={<AdminDashboard />} />
-            <Route path="/admin/users" element={<Users />} />
-            <Route path="/admin/departments" element={<Departments />} />
-            <Route path="/admin/categories" element={<Categories />} />
+            <Route path="users" element={<Users />} />
+            <Route path="users/new" element={<UserForm />} />
+            
+            <Route path="dashboard" element={<ExecutiveDashboard />} />
+            <Route path="analytics" element={<AnalyticsPage />} />
+            
+            <Route path="departments" element={<Departments />} />
+            <Route path="categories" element={<Categories />} />
+
+            <Route path="resources" element={<Resources />} />
+            <Route path="booking-calendar" element={<BookingCalendar />} />
+            <Route path="bookings" element={<Bookings />} />
+
+            <Route path="maintenance" element={<MaintenanceDashboard />} />
+            <Route path="maintenance/requests" element={<MaintenanceRequests />} />
+            <Route path="maintenance/kanban" element={<KanbanBoard />} />
+            <Route path="technicians" element={<Technicians />} />
+
+            <Route path="audit" element={<AuditDashboard />} />
+            <Route path="audit/campaigns" element={<AuditCampaigns />} />
+            <Route path="audit/verification" element={<AuditVerification />} />
             
             <Route path="/admin/assets" element={<AssetList />} />
             <Route path="/admin/assets/new" element={<AssetForm />} />

@@ -12,9 +12,16 @@ const userRoutes = require('./routes/user.routes');
 const departmentRoutes = require('./routes/department.routes');
 const categoryRoutes = require('./routes/category.routes');
 const assetRoutes = require('./routes/asset.routes');
-const profileRoutes = require('./routes/profile.routes');
+const activityLogRoutes = require('./routes/activityLog.routes');
 const allocationRoutes = require('./routes/allocation.routes');
 const transferRoutes = require('./routes/transfer.routes');
+const bookingResourceRoutes = require('./routes/bookingResource.routes');
+const bookingRoutes = require('./routes/booking.routes');
+const maintenanceRoutes = require('./routes/maintenance.routes');
+const technicianRoutes = require('./routes/technician.routes');
+const auditRoutes = require('./routes/audit.routes');
+const dashboardRoutes = require('./routes/dashboard.routes');
+const profileRoutes = require('./routes/profile.routes');
 
 // Load Subscriptions & Workflows
 require('./subscribers/workflow.subscribers');
@@ -56,6 +63,12 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/assets', assetRoutes);
 app.use('/api/allocations', allocationRoutes);
 app.use('/api/transfers', transferRoutes);
+app.use('/api/booking-resources', bookingResourceRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.use('/api/maintenance', maintenanceRoutes);
+app.use('/api/technicians', technicianRoutes);
+app.use('/api/audit', auditRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/profile', profileRoutes);
 
 // Global Error Handler

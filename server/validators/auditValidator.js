@@ -1,26 +1,27 @@
 const Joi = require('joi');
-const auditStatuses = require('../constants/auditStatus');
 
-const createAuditSchema = Joi.object({
-  title: Joi.string().trim().required(),
-  description: Joi.string().trim().optional(),
-  scheduledDate: Joi.date().iso().required(),
-  assignedAuditors: Joi.array().items(Joi.string().hex().length(24)).optional(),
-  department: Joi.string().hex().length(24).optional()
+const createCampaignSchema = Joi.object({
+  title: Joi.string().required(),
+  description: Joi.string().required(),
+  department: Joi.string().allow('', null).optional(),
+  startDate: Joi.date().iso().required(),
+  endDate: Joi.date().iso().min(Joi.ref('startDate')).required()
 });
 
-const updateAuditSchema = Joi.object({
-  title: Joi.string().trim(),
-  description: Joi.string().trim(),
-  status: Joi.string().valid(...Object.values(auditStatuses)),
-  scheduledDate: Joi.date().iso(),
-  completionDate: Joi.date().iso(),
-  assignedAuditors: Joi.array().items(Joi.string().hex().length(24)),
-  department: Joi.string().hex().length(24),
-  findings: Joi.string().trim()
+const assignAuditorSchema = Joi.object({
+  auditorId: Joi.string().required()
+});
+
+const verifyItemSchema = Joi.object({
+  assetId: Joi.string().required(),
+  status: Joi.string().valid('VERIFIED', 'MISSING', 'DAMAGED', 'MISPLACED', 'RETIRED').required(),
+  condition: Joi.string().allow('', null).optional(),
+  remarks: Joi.string().allow('', null).optional(),
+  photoEvidence: Joi.array().items(Joi.string()).optional()
 });
 
 module.exports = {
-  createAuditSchema,
-  updateAuditSchema
+  createCampaignSchema,
+  assignAuditorSchema,
+  verifyItemSchema
 };

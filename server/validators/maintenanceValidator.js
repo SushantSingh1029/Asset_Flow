@@ -1,30 +1,42 @@
 const Joi = require('joi');
-const maintenanceStatuses = require('../constants/maintenanceStatus');
 
-const createMaintenanceSchema = Joi.object({
-  asset: Joi.string().hex().length(24).required(),
-  title: Joi.string().trim().required(),
-  description: Joi.string().trim().required(),
-  scheduledDate: Joi.date().iso().required(),
-  assignedTo: Joi.string().hex().length(24).optional(),
-  vendorName: Joi.string().trim().optional(),
-  cost: Joi.number().min(0).optional(),
-  notes: Joi.string().trim().optional()
+const requestMaintenanceSchema = Joi.object({
+  asset: Joi.string().required(),
+  issueTitle: Joi.string().required(),
+  description: Joi.string().required(),
+  priority: Joi.string().valid('LOW', 'MEDIUM', 'HIGH', 'CRITICAL').default('MEDIUM'),
+  category: Joi.string().valid('HARDWARE', 'SOFTWARE', 'NETWORK', 'PREVENTATIVE', 'OTHER').default('HARDWARE'),
+  photos: Joi.array().items(Joi.string()).optional()
 });
 
-const updateMaintenanceSchema = Joi.object({
-  title: Joi.string().trim(),
-  description: Joi.string().trim(),
-  status: Joi.string().valid(...Object.values(maintenanceStatuses)),
-  scheduledDate: Joi.date().iso(),
-  completionDate: Joi.date().iso(),
-  assignedTo: Joi.string().hex().length(24),
-  vendorName: Joi.string().trim(),
-  cost: Joi.number().min(0),
-  notes: Joi.string().trim()
+const createWorkOrderSchema = Joi.object({
+  estimatedCost: Joi.number().min(0).default(0),
+  estimatedHours: Joi.number().min(0).default(0)
+});
+
+const updateWorkOrderSchema = Joi.object({
+  actualCost: Joi.number().min(0).optional(),
+  actualHours: Joi.number().min(0).optional(),
+  resolutionNotes: Joi.string().allow('', null).optional(),
+  partsUsed: Joi.array().items(
+    Joi.object({
+      partName: Joi.string().required(),
+      quantity: Joi.number().min(1).required(),
+      cost: Joi.number().min(0).required(),
+      supplier: Joi.string().allow('', null).optional()
+    })
+  ).optional()
+});
+
+const createTechnicianSchema = Joi.object({
+  user: Joi.string().required(),
+  employeeReference: Joi.string().required(),
+  skills: Joi.array().items(Joi.string()).optional()
 });
 
 module.exports = {
-  createMaintenanceSchema,
-  updateMaintenanceSchema
+  requestMaintenanceSchema,
+  createWorkOrderSchema,
+  updateWorkOrderSchema,
+  createTechnicianSchema
 };
