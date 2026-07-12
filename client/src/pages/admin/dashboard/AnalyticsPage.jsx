@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import PageHeader from '../../components/ui/PageHeader';
-import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/card';
+import PageHeader from '../../../components/ui/PageHeader';
+import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/card';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend, LineChart, Line, XAxis, YAxis, CartesianGrid, AreaChart, Area } from 'recharts';
-import api from '../../api/axios';
+import api from '../../../api/axios';
 
 const COLORS = ['#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#64748b'];
 

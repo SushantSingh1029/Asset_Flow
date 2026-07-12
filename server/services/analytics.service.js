@@ -4,8 +4,8 @@ const bookingMetrics = require('./metrics/bookingMetrics');
 const maintenanceMetrics = require('./metrics/maintenanceMetrics');
 const auditMetrics = require('./metrics/auditMetrics');
 const departmentMetrics = require('./metrics/departmentMetrics');
-const ActivityLog = require('../../models/ActivityLog');
-const cacheService = require('../cache/CacheService');
+const ActivityLog = require('../models/ActivityLog');
+const cacheService = require('./cache/CacheService');
 
 class AnalyticsService {
   async getExecutiveOverview() {

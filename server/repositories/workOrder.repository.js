@@ -1,5 +1,5 @@
-const BaseRepository = require('../../core/BaseRepository');
-const WorkOrder = require('../../models/WorkOrder');
+const BaseRepository = require('../core/BaseRepository');
+const WorkOrder = require('../models/WorkOrder');
 
 class WorkOrderRepository extends BaseRepository {
   constructor() {

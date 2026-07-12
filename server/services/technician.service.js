@@ -1,5 +1,5 @@
-const BaseService = require('../../core/BaseService');
-const technicianRepository = require('../../repositories/technician.repository');
+const BaseService = require('../core/BaseService');
+const technicianRepository = require('../repositories/technician.repository');
 
 class TechnicianService extends BaseService {
   constructor() {

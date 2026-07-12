@@ -4,7 +4,7 @@ import { Button } from '../../../components/ui/button';
 import { Badge } from '../../../components/ui/badge';
 import { Search, Filter, Plus, Calendar, Settings, Clock, Users } from 'lucide-react';
 import axios from 'axios';
-import { useAuth } from '../../../context/AuthContext';
+import { useAuth } from '../../../hooks/useAuth';
 import { toast } from 'react-hot-toast';
 import BookingDialog from '../../../components/ui/BookingDialog';
 

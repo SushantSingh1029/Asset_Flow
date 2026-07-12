@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: assetflow-api
+    name: assetflow-backend
     env: node
     buildCommand: npm install
     startCommand: npm start
@@ -11,7 +11,9 @@ services:
         value: 5000
       - key: MONGO_URI
         sync: false
-      - key: JWT_SECRET
+      - key: JWT_ACCESS_SECRET
         sync: false
-      - key: CORS_ORIGIN
+      - key: JWT_REFRESH_SECRET
         sync: false
+      - key: CLIENT_URL
+        value: https://assetflow-erp.vercel.app

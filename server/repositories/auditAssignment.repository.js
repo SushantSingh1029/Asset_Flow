@@ -1,5 +1,5 @@
-const BaseRepository = require('../../core/BaseRepository');
-const AuditAssignment = require('../../models/AuditAssignment');
+const BaseRepository = require('../core/BaseRepository');
+const AuditAssignment = require('../models/AuditAssignment');
 
 class AuditAssignmentRepository extends BaseRepository {
   constructor() {

@@ -1,5 +1,5 @@
-const BaseRepository = require('../../core/BaseRepository');
-const Technician = require('../../models/Technician');
+const BaseRepository = require('../core/BaseRepository');
+const Technician = require('../models/Technician');
 
 class TechnicianRepository extends BaseRepository {
   constructor() {

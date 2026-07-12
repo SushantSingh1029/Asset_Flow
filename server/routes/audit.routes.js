@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const auditController = require('../controllers/audit.controller');
-const { authenticate } = require('../middleware/authenticate');
-const { authorize } = require('../middleware/authorize');
+const authenticate = require('../middleware/authenticate');
+const authorize = require('../middleware/authorize');
 
 router.use(authenticate);
 

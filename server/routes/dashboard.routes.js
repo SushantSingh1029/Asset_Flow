@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const dashboardController = require('../controllers/dashboard.controller');
-const { authenticate } = require('../middleware/authenticate');
-const { authorize } = require('../middleware/authorize');
+const authenticate = require('../middleware/authenticate');
+const authorize = require('../middleware/authorize');
 
 router.use(authenticate);
 router.use(authorize('Admin', 'Asset Manager', 'Department Head'));

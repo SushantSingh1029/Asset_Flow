@@ -70,7 +70,7 @@ const auditCampaignSchema = new mongoose.Schema({
   timestamps: true
 });
 
-auditCampaignSchema.pre('save', async function(next) {
+auditCampaignSchema.pre('save', async function() {
   if (!this.campaignId) {
     const count = await mongoose.model('AuditCampaign').countDocuments();
     this.campaignId = `AC-${String(count + 1).padStart(5, '0')}`;
@@ -80,8 +80,6 @@ auditCampaignSchema.pre('save', async function(next) {
     const verifiedSum = this.verifiedAssets + this.missingAssets + this.damagedAssets + this.misplacedAssets;
     this.progress = Math.round((verifiedSum / this.totalAssets) * 100);
   }
-  
-  next();
 });
 
 const AuditCampaign = mongoose.model('AuditCampaign', auditCampaignSchema);

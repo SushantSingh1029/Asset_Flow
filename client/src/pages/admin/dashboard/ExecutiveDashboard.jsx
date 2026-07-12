@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import PageHeader from '../../components/ui/PageHeader';
-import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/card';
+import PageHeader from '../../../components/ui/PageHeader';
+import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/card';
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   PieChart, Pie, Cell, LineChart, Line
 } from 'recharts';
 import { Monitor, Briefcase, Wrench, ShieldAlert, ArrowUpRight, Activity } from 'lucide-react';
-import api from '../../api/axios';
+import api from '../../../api/axios';
 import { toast } from 'react-hot-toast';
+import { useSocket } from '../../../context/SocketContext';
 
 const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
 
@@ -29,28 +30,44 @@ const KpiCard = ({ title, value, subtext, icon: Icon, color, onClick }) => (
 
 const ExecutiveDashboard = () => {
   const navigate = useNavigate();
+  const { socket } = useSocket() || {};
   const [overview, setOverview] = useState(null);
   const [activity, setActivity] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const fetchData = async (silent = false) => {
+    if (!silent) setLoading(true);
+    try {
+      const [overviewRes, activityRes] = await Promise.all([
+        api.get('/dashboard/overview'),
+        api.get('/dashboard/activity?limit=5')
+      ]);
+      setOverview(overviewRes.data.data);
+      setActivity(activityRes.data.data);
+    } catch (err) {
+      if (!silent) toast.error('Failed to load dashboard metrics');
+    } finally {
+      if (!silent) setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const [overviewRes, activityRes] = await Promise.all([
-          api.get('/dashboard/overview'),
-          api.get('/dashboard/activity?limit=5')
-        ]);
-        setOverview(overviewRes.data.data);
-        setActivity(activityRes.data.data);
-      } catch (err) {
-        toast.error('Failed to load dashboard metrics');
-      } finally {
-        setLoading(false);
-      }
-    };
     fetchData();
   }, []);
+
+  useEffect(() => {
+    if (socket) {
+      const handleUpdate = () => fetchData(true); // silent refetch
+      
+      socket.on('DASHBOARD_UPDATED', handleUpdate);
+      socket.on('ACTIVITY_LOGGED', handleUpdate);
+
+      return () => {
+        socket.off('DASHBOARD_UPDATED', handleUpdate);
+        socket.off('ACTIVITY_LOGGED', handleUpdate);
+      };
+    }
+  }, [socket]);
 
   if (loading) {
     return <div className="p-8 text-center text-gray-500">Loading Executive Dashboard...</div>;

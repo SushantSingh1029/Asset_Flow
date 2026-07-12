@@ -3,7 +3,7 @@ import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import api from '../../../api/axios';
 import { toast } from 'react-hot-toast';
 import { Card, CardContent } from '../../../components/ui/card';
-import { Clock, Tool, Wrench, CheckCircle2 } from 'lucide-react';
+import { Clock, Wrench, CheckCircle2 } from 'lucide-react';
 import { format } from 'date-fns';
 import PageHeader from '../../../components/ui/PageHeader';
 
