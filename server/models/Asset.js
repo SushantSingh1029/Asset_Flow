@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const assetStatuses = require('../constants/assetStatus');
+const assetConditions = require('../constants/assetCondition');
 
 const assetSchema = new mongoose.Schema(
   {
@@ -27,12 +28,28 @@ const assetSchema = new mongoose.Schema(
       ref: 'Department',
       required: true,
     },
-    status: {
-      type: String,
-      enum: Object.values(assetStatuses),
-      default: assetStatuses.AVAILABLE,
-    },
     serialNumber: {
+      type: String,
+      trim: true,
+      unique: true,
+      sparse: true
+    },
+    barcode: {
+      type: String,
+      trim: true,
+    },
+    qrCode: {
+      type: String, // Path or base64
+    },
+    manufacturer: {
+      type: String,
+      trim: true,
+    },
+    vendor: {
+      type: String,
+      trim: true,
+    },
+    modelNumber: {
       type: String,
       trim: true,
     },
@@ -43,31 +60,76 @@ const assetSchema = new mongoose.Schema(
       type: Number,
       min: 0,
     },
-    supplier: {
-      type: String,
-      trim: true,
+    currentValue: {
+      type: Number,
+      min: 0,
+    },
+    warrantyExpiry: {
+      type: Date,
     },
     location: {
       type: String,
       trim: true,
     },
-    currentAllocation: {
+    currentHolder: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'Allocation',
+      ref: 'User',
       default: null,
     },
-    warrantyExpiry: {
-      type: Date,
+    condition: {
+      type: String,
+      enum: Object.values(assetConditions),
+      default: assetConditions.GOOD,
+    },
+    status: {
+      type: String,
+      enum: Object.values(assetStatuses),
+      default: assetStatuses.AVAILABLE,
+    },
+    images: [{
+      type: String,
+    }],
+    documents: [{
+      type: String,
+    }],
+    remarks: {
+      type: String,
+      trim: true,
+    },
+    isDeleted: {
+      type: Boolean,
+      default: false,
+    },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    updatedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    deletedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
     },
   },
   {
     timestamps: true,
+    toJSON: { virtuals: true },
+    toObject: { virtuals: true }
   }
 );
 
-assetSchema.index({ assetId: 1 });
-assetSchema.index({ status: 1 });
-assetSchema.index({ category: 1 });
-assetSchema.index({ department: 1 });
+// Virtual for age in days
+assetSchema.virtual('ageInDays').get(function() {
+  if (!this.purchaseDate) return 0;
+  return Math.floor((Date.now() - this.purchaseDate.getTime()) / (1000 * 60 * 60 * 24));
+});
+
+// Virtual for days until warranty expires
+assetSchema.virtual('daysToWarrantyExpiry').get(function() {
+  if (!this.warrantyExpiry) return 0;
+  return Math.floor((this.warrantyExpiry.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+});
 
 module.exports = mongoose.model('Asset', assetSchema);

@@ -8,20 +8,26 @@ const allocationSchema = new mongoose.Schema(
       ref: 'Asset',
       required: true,
     },
+    requestedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
     allocatedTo: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true,
     },
-    allocatedBy: {
+    departmentApprover: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
-      required: true,
+    },
+    managerApprover: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
     },
     allocationDate: {
       type: Date,
-      default: Date.now,
-      required: true,
     },
     expectedReturnDate: {
       type: Date,
@@ -32,9 +38,13 @@ const allocationSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: Object.values(allocationStatuses),
-      default: allocationStatuses.ACTIVE,
+      default: allocationStatuses.REQUESTED,
     },
     notes: {
+      type: String,
+      trim: true,
+    },
+    rejectionReason: {
       type: String,
       trim: true,
     },
@@ -50,6 +60,7 @@ const allocationSchema = new mongoose.Schema(
 
 allocationSchema.index({ asset: 1 });
 allocationSchema.index({ allocatedTo: 1 });
+allocationSchema.index({ requestedBy: 1 });
 allocationSchema.index({ status: 1 });
 
 module.exports = mongoose.model('Allocation', allocationSchema);

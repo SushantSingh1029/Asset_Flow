@@ -9,6 +9,7 @@ const Maintenance = require('./Maintenance');
 const Audit = require('./Audit');
 const Notification = require('./Notification');
 const ActivityLog = require('./ActivityLog');
+const AssetHistory = require('./AssetHistory');
 
 module.exports = {
   User,
@@ -21,5 +22,6 @@ module.exports = {
   Maintenance,
   Audit,
   Notification,
-  ActivityLog
+  ActivityLog,
+  AssetHistory
 };

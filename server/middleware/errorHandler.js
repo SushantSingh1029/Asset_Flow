@@ -30,6 +30,7 @@ const errorHandler = (err, req, res, next) => {
     success: false,
     message: error.message || 'Server Error',
     data: null,
+    meta: null,
     errors: error.errors || [error.message]
   });
 };

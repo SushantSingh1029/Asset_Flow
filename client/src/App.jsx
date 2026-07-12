@@ -21,6 +21,13 @@ import Categories from './pages/admin/Categories';
 import Profile from './pages/admin/Profile';
 import Settings from './pages/admin/Settings';
 
+// Asset Pages
+import AssetList from './pages/admin/assets/AssetList';
+import AssetForm from './pages/admin/assets/AssetForm';
+import AssetDetails from './pages/admin/assets/AssetDetails';
+import ApprovalQueue from './pages/admin/assets/ApprovalQueue';
+import Returns from './pages/admin/assets/Returns';
+
 function App() {
   return (
     <Router>
@@ -41,6 +48,14 @@ function App() {
             <Route path="/admin/users" element={<Users />} />
             <Route path="/admin/departments" element={<Departments />} />
             <Route path="/admin/categories" element={<Categories />} />
+            
+            <Route path="/admin/assets" element={<AssetList />} />
+            <Route path="/admin/assets/new" element={<AssetForm />} />
+            <Route path="/admin/assets/:id" element={<AssetDetails />} />
+            <Route path="/admin/assets/:id/edit" element={<AssetForm />} />
+            
+            <Route path="/admin/approvals" element={<ApprovalQueue />} />
+            <Route path="/admin/returns" element={<Returns />} />
 
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />

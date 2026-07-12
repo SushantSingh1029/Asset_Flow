@@ -11,7 +11,14 @@ const authRoutes = require('./routes/auth.routes');
 const userRoutes = require('./routes/user.routes');
 const departmentRoutes = require('./routes/department.routes');
 const categoryRoutes = require('./routes/category.routes');
+const assetRoutes = require('./routes/asset.routes');
 const profileRoutes = require('./routes/profile.routes');
+const allocationRoutes = require('./routes/allocation.routes');
+const transferRoutes = require('./routes/transfer.routes');
+
+// Load Subscriptions & Workflows
+require('./subscribers/workflow.subscribers');
+require('./core/workflow/workflows');
 
 const app = express();
 
@@ -46,6 +53,9 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/departments', departmentRoutes);
 app.use('/api/categories', categoryRoutes);
+app.use('/api/assets', assetRoutes);
+app.use('/api/allocations', allocationRoutes);
+app.use('/api/transfers', transferRoutes);
 app.use('/api/profile', profileRoutes);
 
 // Global Error Handler

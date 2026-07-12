@@ -8,6 +8,9 @@ const Sidebar = ({ isOpen, setSidebarOpen }) => {
     { name: 'Users', path: '/admin/users', icon: Users },
     { name: 'Departments', path: '/admin/departments', icon: Box },
     { name: 'Categories', path: '/admin/categories', icon: Box },
+    { name: 'Assets', path: '/admin/assets', icon: Box },
+    { name: 'Approvals', path: '/admin/approvals', icon: Box },
+    { name: 'Returns', path: '/admin/returns', icon: Box },
     { name: 'Profile', path: '/profile', icon: Users },
     { name: 'Settings', path: '/settings', icon: Settings },
   ];

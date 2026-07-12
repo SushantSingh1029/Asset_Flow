@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const transferStatuses = require('../constants/transferStatus');
 
 const transferRequestSchema = new mongoose.Schema(
   {
@@ -24,19 +25,23 @@ const transferRequestSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['PENDING', 'APPROVED', 'REJECTED', 'CANCELLED'],
-      default: 'PENDING',
+      enum: Object.values(transferStatuses),
+      default: transferStatuses.REQUESTED,
     },
     reason: {
       type: String,
       required: true,
       trim: true,
     },
-    approvedBy: {
+    departmentApprover: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
     },
-    approvalDate: {
+    managerApprover: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    transferDate: {
       type: Date,
     },
     rejectionReason: {
