@@ -94,11 +94,3 @@ Allows updating any field except `password`.
   "password": "NewStrongP@ssword1"
 }
 ```
-
----
-
-## 7. Upload Avatar
-**URL:** `/:id/avatar`  
-**Method:** `POST`  
-**Auth Required:** Yes (Admin)
-**Content-Type:** `multipart/form-data`
